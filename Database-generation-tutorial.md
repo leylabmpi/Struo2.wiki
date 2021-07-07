@@ -12,9 +12,12 @@ Please first read the [README](https://github.com/leylabmpi/Struo2#readme) for i
   * [Getting reference genomes](#getting-reference-genomes)
     + [A collection fo 10 genomes](#a-collection-fo-10-genomes)
 - [Running the pipeline](#running-the-pipeline)
+  * [Samples table](#samples-table)
   * [Config file](#config-file)
+    + [Some notes about the config](#some-notes-about-the-config)
   * [Pipeline run](#pipeline-run)
 - [Output](#output)
+
 
 # Setup
 
@@ -87,6 +90,19 @@ tar -pzxvf $OUTDIR/GTDBr95_n10.tar.gz --directory $OUTDIR
 ```
 
 # Running the pipeline
+
+## Samples table
+
+This table lists all of the reference genomes.
+See [this example table](https://github.com/leylabmpi/Struo2/blob/master/data/GTDBr95_n5/GTDBr95_n5.tsv).
+
+Note: you only need the following columns in the table (all others are ignored):
+
+* samples_col: 'ncbi_organism_name'
+* accession_col: 'accession'
+* fasta_file_path_col: 'fasta_file_path'
+* taxID_col: 'gtdb_taxid'         
+* taxonomy_col: 'gtdb_taxonomy'
 
 ## Config file
 
