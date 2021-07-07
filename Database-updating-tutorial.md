@@ -2,6 +2,15 @@ This is a tutorial for updating >= Struo2-generated custom database.
 
 Please first read the [README](https://github.com/leylabmpi/Struo2#readme) for instructions on general setup of Struo2.
 
+- [Setup](#setup)
+  * [Database](#database)
+  * [Reference genomes](#reference-genomes)
+  * [Samples table](#samples-table)
+  * [Config](#config)
+    + [Notes specific to database updating:](#notes-specific-to-database-updating-)
+  * [Pipeline run](#pipeline-run)
+- [Output](#output)
+
 # Setup 
 
 This tutorial will use the following:
