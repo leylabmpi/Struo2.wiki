@@ -5,3 +5,4 @@ See the [README](https://github.com/leylabmpi/Struo2#readme) for general instruc
 ## Tutorials 
 
 * [Database generation](https://github.com/leylabmpi/Struo2/wiki/Database-generation-tutorial)
+* [Database updating](https://github.com/leylabmpi/Struo2/wiki/Database-updating-tutorial)
