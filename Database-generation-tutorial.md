@@ -2,6 +2,20 @@ This is a tutorial for creating custom databases.
 
 Please first read the [README](https://github.com/leylabmpi/Struo2#readme) for instructions on general setup of Struo2.
 
+- [Setup](#setup)
+  * [Struo2 installation](#struo2-installation)
+  * [Database download](#database-download)
+    + [taxdump files](#taxdump-files)
+  * [UniRef](#uniref)
+    + [HUMAnN3 database files](#humann3-database-files)
+    + [UniRef50-90 Index](#uniref50-90-index)
+  * [Getting reference genomes](#getting-reference-genomes)
+    + [A collection fo 10 genomes](#a-collection-fo-10-genomes)
+- [Running the pipeline](#running-the-pipeline)
+  * [Config file](#config-file)
+  * [Pipeline run](#pipeline-run)
+- [Output](#output)
+
 # Setup
 
 This tutorial will use the following:
