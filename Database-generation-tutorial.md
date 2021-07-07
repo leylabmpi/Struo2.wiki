@@ -181,10 +181,12 @@ pipeline:
   config: create
 ```
 
-Some notes about the config:
+### Some notes about the config
 
-* Add an email if you want 
+* Add an email if you want notifications when the pipeline completes/fails
 * The parameters under `databases:` determine which databases to create (e.g., you can skip HUMAnN3 database construction).
+* `batches:` determines the number of gene batches for parallel mmseqs2 or diamond jobs for annotating all genes.
+  * The gene sequence fasta is shuffled, split, and each split is annotated in a separate job.
 * The "Skip" for `db:` under `mmseqs_search` will skip gene annotation with mmseqs2 and instead use diamond. 
 * `propagate_annotations:` propagates UniRef90 to UniRef50, if applicable.
 * You shouldn't need to edit the `pipeline:` parameters.
