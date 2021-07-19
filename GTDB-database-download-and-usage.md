@@ -21,8 +21,8 @@ from the [GTDB taxonomy](https://gtdb.ecogenomic.org/).
 To download the custom taxdump files:
 
 ```
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/taxdump/names.dmp
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/taxdump/nodes.dmp
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/taxdump/names.dmp
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/taxdump/nodes.dmp
 ```
 
 ## UniRef
@@ -40,7 +40,7 @@ See the [mmseqs2 wiki on database downloading](https://github.com/soedinglab/mms
 ```
 # you must have mmseqs2 installed
 # Example of downloading UniRef50 (WARNING: slow!)
-mmseqs databases --remove-tmp-files 1 --threads 4 UniRef50 $OUTDIR/mmseqs2/UniRef50 data/mmseqs2_TMP
+mmseqs databases --remove-tmp-files 1 --threads 4 UniRef50 $DBDIR/mmseqs2/UniRef50 data/mmseqs2_TMP
 ```
 
 ### IF using `diamond blastp` for gene annotation
@@ -52,8 +52,8 @@ See the "Download a translated search database" section of the
 
 ```
 # Example download of UniRef50 DIAMOND database
-wget --directory-prefix $OUTDIR http://huttenhower.sph.harvard.edu/humann_data/uniprot/uniref_annotated/uniref50_annotated_v201901.tar.gz
-tar -pzxvf $OUTDIR/uniref50_annotated_v201901.tar.gz --directory $OUTDIR
+wget --directory-prefix $DBDIR http://huttenhower.sph.harvard.edu/humann_data/uniprot/uniref_annotated/uniref50_annotated_v201901.tar.gz
+tar -pzxvf $DBDIR/uniref50_annotated_v201901.tar.gz --directory $DBDIR
 ```
 
 ## UniRef50-90 index
@@ -67,23 +67,23 @@ You then do not have to annotate against UniRef90 clusters and UniRef50 clusters
 which requires a lot more querying of genes against UniRef.
 
 ```
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/install/uniref_2019.01/uniref50-90.pkl
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/install/uniref_2019.01/uniref50-90.pkl
 ```
 
 ### Kraken2 database
 
 ```
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/database.kraken
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/database_kraken.md5
-md5sum --check $OUTDIR/database_kraken.md5
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/database.kraken
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/database_kraken.md5
+md5sum --check $DBDIR/database_kraken.md5
 ```
 
 ```
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/hash.k2d
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/opts.k2d
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/taxo.k2d
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/k2d.md5
-md5sum --check $OUTDIR/k2d.md5
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/hash.k2d
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/opts.k2d
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/taxo.k2d
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/k2d.md5
+md5sum --check $DBDIR/k2d.md5
 ```
 
 ### Bracken database
@@ -92,20 +92,20 @@ You only need the read size that matches the lengths of your reads (eg., "100mer
 
 ```
 # 100 bp
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database100mers.kmer_distrib
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database100mers.kraken
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database100mers.kmer_distrib
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database100mers.kraken
 ```
 
 ```
 # 150 bp
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database150mers.kmer_distrib
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database150mers.kraken
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database150mers.kmer_distrib
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database150mers.kraken
 ```
 
 ```
 # md5sum check
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database_mers.md5
-md5sum --check $OUTDIR/database_mers.md5
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database_mers.md5
+md5sum --check $DBDIR/database_mers.md5
 ```
 
 ### HUMAnN3 database
@@ -122,18 +122,44 @@ wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release9
 wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/all_genes_annot.rev.1.bt2l
 wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/all_genes_annot.rev.2.bt2l
 wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/bt2l.md5
-md5sum --check $OUTDIR/bt2l.md5
+md5sum --check $DBDIR/bt2l.md5
 ```
 
 ```
 # DIAMOND database
 wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/protein_database/uniref50_201901.dmnd
 wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/protein_database/uniref50_201901.md5
-md5sum --check $OUTDIR/uniref50_201901.md5
+md5sum --check $DBDIR/uniref50_201901.md5
+mkdir -p $DBDIR/protein_database
+mv $OUTDIR/uniref50_201901.dmnd $OUTDIR/protein_database/uniref50_201901.dmnd
 ```
 
 # Database usage
 
 ## Kraken2/Bracken
 
+### Kraken2
+
+```
+# assuming paired-end input reads
+kraken2 --db $DBDIR --report --output - --paired {input.read1} {input.read2} > sample.kreport
+```
+
+### Bracken
+
+```
+# assuming 150 bp reads
+bracken -r 150 -d $DBDIR -i sample.kreport -o bracken_output
+```
+
 ## HUMAnN3 
+
+```
+humann3 \
+  --nucleotide-database $DBDIR \
+  --protein-database $DBDIR \
+  --input-format fastq \
+  --output-basename hm3 \
+  --input {input.reads} \
+  --output output
+```
