@@ -4,8 +4,8 @@ This tutorial describes how to download and utilize the custom databases generat
 
 See the main [README](https://github.com/leylabmpi/Struo2/edit/master/README.md) for a list of databases.
 
-For this tutorial, we will be downloading and using the GTDB r95 metagenome profiling databases.
-All files can be found at the [Struo2 ftp site](http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/).
+For this tutorial, we will be downloading and using the GTDB r202 metagenome profiling databases.
+All files can be found at the [Struo2 ftp site](http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/).
 
 # File download
 
@@ -21,8 +21,10 @@ from the [GTDB taxonomy](https://gtdb.ecogenomic.org/).
 To download the custom taxdump files:
 
 ```
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/taxdump/names.dmp
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/taxdump/nodes.dmp
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/taxdump/taxdump.tar.gz
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/taxdump/taxdump.tar.gz.md5
+md5sum --check $DBDIR/taxdump.tar.gz.md5
+tar -pzxvf $DBDIR/taxdump.tar.gz --directory $DBDIR
 ```
 
 ## UniRef
@@ -73,16 +75,16 @@ wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/instal
 ### Kraken2 database
 
 ```
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/database.kraken
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/database_kraken.md5
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/kraken2/database.kraken
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/kraken2/database_kraken.md5
 md5sum --check $DBDIR/database_kraken.md5
 ```
 
 ```
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/hash.k2d
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/opts.k2d
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/taxo.k2d
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/kraken2/k2d.md5
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/kraken2/hash.k2d
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/kraken2/opts.k2d
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/kraken2/taxo.k2d
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/kraken2/k2d.md5
 md5sum --check $DBDIR/k2d.md5
 ```
 
@@ -92,19 +94,19 @@ You only need the read size that matches the lengths of your reads (eg., "100mer
 
 ```
 # 100 bp
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database100mers.kmer_distrib
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database100mers.kraken
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/bracken/database100mers.kmer_distrib
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/bracken/database100mers.kraken
 ```
 
 ```
 # 150 bp
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database150mers.kmer_distrib
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database150mers.kraken
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/bracken/database150mers.kmer_distrib
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/bracken/database150mers.kraken
 ```
 
 ```
 # md5sum check
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/bracken/database_mers.md5
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/bracken/database_mers.md5
 md5sum --check $DBDIR/database_mers.md5
 ```
 
@@ -115,20 +117,20 @@ The later with be more sensitive but HUMAnN3 will take substantially longer to c
 
 ```
 # bowtie2 database
-wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/all_genes_annot.1.bt2l
-wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/all_genes_annot.2.bt2l
-wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/all_genes_annot.3.bt2l
-wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/all_genes_annot.4.bt2l
-wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/all_genes_annot.rev.1.bt2l
-wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/all_genes_annot.rev.2.bt2l
-wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/bt2l.md5
+wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/humann3/uniref50/all_genes_annot.1.bt2l
+wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/humann3/uniref50/all_genes_annot.2.bt2l
+wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/humann3/uniref50/all_genes_annot.3.bt2l
+wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/humann3/uniref50/all_genes_annot.4.bt2l
+wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/humann3/uniref50/all_genes_annot.rev.1.bt2l
+wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/humann3/uniref50/all_genes_annot.rev.2.bt2l
+wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/humann3/uniref50/bt2l.md5
 md5sum --check $DBDIR/bt2l.md5
 ```
 
 ```
 # DIAMOND database
-wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/protein_database/uniref50_201901.dmnd
-wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/humann3/uniref50/protein_database/uniref50_201901.md5
+wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/humann3/uniref50/protein_database/uniref50_201901.dmnd
+wget --directory-prefix http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/humann3/uniref50/protein_database/uniref50_201901.md5
 md5sum --check $DBDIR/uniref50_201901.md5
 mkdir -p $DBDIR/protein_database
 mv $OUTDIR/uniref50_201901.dmnd $OUTDIR/protein_database/uniref50_201901.dmnd
