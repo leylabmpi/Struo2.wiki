@@ -76,8 +76,8 @@ wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/instal
 
 ```
 wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/kraken2/database.kraken
-wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/kraken2/database_kraken.md5
-md5sum --check $DBDIR/database_kraken.md5
+wget --directory-prefix $DBDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release202/kraken2/database.kraken.md5
+md5sum --check $DBDIR/database.kraken.md5
 ```
 
 ```
