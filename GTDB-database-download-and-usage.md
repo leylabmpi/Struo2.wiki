@@ -9,6 +9,17 @@ All files can be found at the [Struo2 ftp site](http://ftp.tue.mpg.de/ebio/proje
 
 # File download
 
+## Simple method: helper script
+
+You can just use the `database_download.py` utility script in `./util_scripts/` to download pre-built custom Struo2 databases.
+An example of downloading GTDB-r202 Kraken2/Bracken databases (and associated files):
+
+```
+# requires `requests` and `bs4` python packages
+# using 4 threads in this example
+./util_scripts/database_download.py -t 4 -r 202 -d kraken2 metadata taxdump phylogeny -- custom_dbs
+```
+
 ## taxdump files
 
 The taxdump files are used for creating/updating the Kraken2 database.
