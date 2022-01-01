@@ -5,5 +5,7 @@ See the [README](https://github.com/leylabmpi/Struo2#readme) for general instruc
 ## Tutorials 
 
 * [Database generation](https://github.com/leylabmpi/Struo2/wiki/Database-generation-tutorial)
-* [Database updating](https://github.com/leylabmpi/Struo2/wiki/Database-updating-tutorial)
+* Database updating
+  * [Adding genomes](https://github.com/leylabmpi/Struo2/wiki/Database-updating-tutorial:-adding-genomes)
+  * [Adding genes](https://github.com/leylabmpi/Struo2/wiki/Database-updating-tutorial:-adding-genes)
 * [Custom GTDB database download and usage](https://github.com/leylabmpi/Struo2/wiki/GTDB-database-download-and-usage)
