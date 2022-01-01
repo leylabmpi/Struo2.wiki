@@ -82,7 +82,7 @@ and then clustered via `mmseqs2`.
 
 For HUMAnN3, the genes will be annotated by default against UniRef via either `mmseqs2` or `diamond`.
 
-### A collection fo 10 genomes
+### A collection of 10 genomes
 
 ```
 wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/dev_data/genomes/GTDBr95_n10.tar.gz
