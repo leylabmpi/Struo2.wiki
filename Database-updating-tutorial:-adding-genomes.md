@@ -72,7 +72,7 @@ databases:
 #--- If just a set of gene sequences to add ---#
 # If you have nucleotide/amino-acid gene sequences formatted for humann
 # If translate = True, missing nuc or AA seqs will be (rev)translated from the other, else seqs not used
-new_genes:
+new_genes:   # <-- skipping for this tutorial, since we are just adding new genomes
   amino_acid: Skip #data/UniRef50/genome_reps_filtered.faa.gz
   nucleotide: Skip #data/UniRef50/genome_reps_filtered.fna.gz
   metadata: Skip #data/genome_reps_filtered.txt.gz
@@ -80,7 +80,7 @@ new_genes:
 
 #--- If a set of genomes to add ---#
 # file listing samples and associated data
-samples_file: data/GTDBr95_n5/GTDBr95_n2.tsv
+samples_file: data/GTDBr95_n10/GTDBr95_n5.tsv
 
 ## column names in samples table
 samples_col: 'ncbi_organism_name'
