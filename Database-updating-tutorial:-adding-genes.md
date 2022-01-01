@@ -25,7 +25,7 @@ This tutorial will use the following:
 
 This tutorial assumes that you've created your custom databases in the `./data/` directory.
 
-## Reference genes
+## Genes to add
 
 These are the genes that you will add to the existing databases.
 
@@ -33,6 +33,48 @@ These are the genes that you will add to the existing databases.
 wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/dev_data/genes/UniRef50_n5.tar.gz
 tar -pzxvf $OUTDIR/UniRef50_n5.tar.gz --directory $OUTDIR
 ```
+
+You need either the amino acid or nucleotide version of the genes. 
+Nucleotide is better, since it can be translated to amino acid via `mmseqs translatenucs`. 
+If only amino acid sequences are provided, then they will be rev-translated via `mmseqs translateaa`.
+
+[Plass](https://github.com/soedinglab/plass) and [linclust](https://doi.org/10.1038/s41467-018-04964-5) can be used
+to create a gene set from your metagenomes, which you could add to the [existing custom GTDB databases](https://github.com/leylabmpi/Struo2/wiki/GTDB-database-download-and-usage).
+
+You also need a metadata table for the new gene sequences. The following columns are required:
+
+* seq_uuid
+  * A UUID is recommended, but any unique ID should work
+* seq_orig_name
+  * The original name/annotation of the gene 
+* domain
+  * Taxonomic level
+  * All values can be blank/empty
+* phylum
+  * Taxonomic level
+  * All values can be blank/empty
+* class
+  * Taxonomic level
+  * All values can be blank/empty
+* order
+  * Taxonomic level
+  * All values can be blank/empty
+* family
+  * Taxonomic level
+  * All values can be blank/empty
+* genus	
+  * Taxonomic level
+* species
+  * Taxonomic level
+* taxid
+  * All values can be blank/empty
+* genome_name
+  * Genome origin of the gene (e.g., assembly accession), if available
+  * All values can be blank/empty
+* genome_length_bp
+  * Total assembly length (base pairs) of the genome-of-origin
+  * Useful for normalization
+  * All values can be blank/empty
 
 ## Samples table
 
@@ -65,9 +107,9 @@ databases:
 # If translate = True, missing nuc or AA seqs will be (rev)translated from the other, else seqs not used
 new_genes:
   amino_acid: data/UniRef50/genome_reps_filtered.faa.gz
-  nucleotide: Skip #data/UniRef50/genome_reps_filtered.fna.gz   # <-- not needed, but useful if included
+  nucleotide: data/UniRef50/genome_reps_filtered.fna.gz
   metadata: data/genome_reps_filtered.txt.gz
-  translate: False
+  translate: True
 
 #--- If a set of genomes to add ---#
 # file listing samples and associated data
