@@ -4,7 +4,7 @@ Please first read the [README](https://github.com/leylabmpi/Struo2#readme) for i
 
 - [Setup](#setup)
   * [Database](#database)
-  * [Reference genes](#reference-genes)
+  * [Genes to add](#genes-to-add)
   * [Samples table](#samples-table)
   * [Config](#config)
     + [Notes specific to database updating:](#notes-specific-to-database-updating-)
@@ -43,38 +43,40 @@ to create a gene set from your metagenomes, which you could add to the [existing
 
 You also need a metadata table for the new gene sequences. The following columns are required:
 
-* seq_uuid
+* `seq_uuid`
   * A UUID is recommended, but any unique ID should work
-* seq_orig_name
+* `seq_orig_name`
   * The original name/annotation of the gene 
-* domain
+* `domain`
   * Taxonomic level
   * All values can be blank/empty
-* phylum
+* `phylum`
   * Taxonomic level
   * All values can be blank/empty
-* class
+* `class`
   * Taxonomic level
   * All values can be blank/empty
-* order
+* `order`
   * Taxonomic level
   * All values can be blank/empty
-* family
+* `family`
   * Taxonomic level
   * All values can be blank/empty
-* genus	
+* `genus`
   * Taxonomic level
-* species
+* `species`
   * Taxonomic level
-* taxid
+* `taxid`
   * All values can be blank/empty
-* genome_name
+* `genome_name`
   * Genome origin of the gene (e.g., assembly accession), if available
   * All values can be blank/empty
-* genome_length_bp
+* `genome_length_bp`
   * Total assembly length (base pairs) of the genome-of-origin
   * Useful for normalization
   * All values can be blank/empty
+
+> Note: the order of the columns in the table does not matter.
 
 ## Samples table
 
