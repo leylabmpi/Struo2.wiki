@@ -91,26 +91,26 @@ taxonomy_col: 'gtdb_taxonomy'    # or 'ncbi_taxonomy'
 
 # Saved databases that will be updated
 kraken2_db:
-  library:  tests/output_GTDBr95_n5/kraken2/library/
-  taxonomy: tests/output_GTDBr95_n5/kraken2/taxonomy/
+  library:  tests/output_GTDBr95_n10/kraken2/library/
+  taxonomy: tests/output_GTDBr95_n10/kraken2/taxonomy/
 genes_db:
   genes:
-    mmseqs_db:  tests/output_GTDBr95_n5/genes/genes_db.tar.gz
-    amino_acid: tests/output_GTDBr95_n5/genes/genome_reps_filtered.faa.gz
-    nucleotide: tests/output_GTDBr95_n5/genes/genome_reps_filtered.fna.gz
-    metadata:   tests/output_GTDBr95_n5/genes/genome_reps_filtered.txt.gz
+    mmseqs_db:  tests/output_GTDBr95_n10/genes/genes_db.tar.gz
+    amino_acid: tests/output_GTDBr95_n10/genes/genome_reps_filtered.faa.gz
+    nucleotide: tests/output_GTDBr95_n10/genes/genome_reps_filtered.fna.gz
+    metadata:   tests/output_GTDBr95_n10/genes/genome_reps_filtered.txt.gz
   cluster:
-    mmseqs_db:  tests/output_GTDBr95_n5/genes/cluster/clusters_db.tar.gz    
+    mmseqs_db:  tests/output_GTDBr95_n10/genes/cluster/clusters_db.tar.gz    
 humann_db:
   query:
-    hits: tests/output_GTDBr95_n5/humann3/annotation_hits.gz
+    hits: tests/output_GTDBr95_n10/humann3/annotation_hits.gz
   cluster:
-    reps: tests/output_GTDBr95_n5/genes/cluster/clusters_reps.faa.gz
-    membership: tests/output_GTDBr95_n5/genes/cluster/clusters_membership.tsv.gz
+    reps: tests/output_GTDBr95_n10/genes/cluster/clusters_reps.faa.gz
+    membership: tests/output_GTDBr95_n10/genes/cluster/clusters_membership.tsv.gz
 
 #-- Output --#
 # output location
-output_dir: tests/output_GTDBr95_n5-n2/
+output_dir: tests/output_GTDBr95_n10-n5/
 
 # Name of UniRef clustering (uniref90 or uniref50)
 ## "uniref90" highly recommended
@@ -154,11 +154,11 @@ params:
     batches: 2
     filter_existing: --min-pident 0  # any existing genes w/ < cutoff with be re-queried
     mmseqs_search:
-      db: Skip #data/mmseqs2/uniref50   # UniRef90 is recommended!
+      db: data/mmseqs2/uniref50   # UniRef90 is recommended!
       index: -s 6
       run: -e 1e-3 --max-accept 1 --max-seqs 100 --num-iterations 2 --start-sens 1 --sens-steps 3 -s 6
     diamond:
-      db: data/uniref50_201901.dmnd   # UniRef90 is recommended!
+      db: Skip #data/uniref50_201901.dmnd   # UniRef90 is recommended!
       run: --evalue 1e-3 --query-cover 80 --id 90 --max-target-seqs 1 --block-size 4 --index-chunks 2
     propagate_annotations: --min-cov 80 --min-pident 90
 
@@ -175,7 +175,7 @@ notes about the config, regardless of database creation or updating.
 
 ### Notes specific to database updating:
 
-* `kraken2_db:`, `genes_db:`, and `humann_db:` specify the locations for the existing database files
+* `genes_db:`, and `humann_db:` specify the locations for the existing database files
   * See [the database generation tutorial](https://github.com/leylabmpi/Struo2/wiki/Database-generation-tutorial) for how to generate the files
 * WARNING: use a different `output_dir:` other than where the existing databases are located; otherwise, the database files may be over-written!
 
