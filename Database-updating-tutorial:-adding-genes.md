@@ -53,8 +53,8 @@ email: None
 # Replace "Create" with "Skip" to skip creation of any of these
 # Skipping kraken2/braken, since those are just genome-based, and we are adding genes to the database
 databases:
-  kraken2: Skip #Create
-  bracken: Skip #Create
+  kraken2: Create  # <-- automatically skipped if no new genomes are provided
+  bracken: Create  # <-- automatically skipped if no new genomes are provided
   genes: Create
   humann3_bowtie2: Create
   humann3_diamond: Create
@@ -71,40 +71,40 @@ new_genes:
 
 #--- If a set of genomes to add ---#
 # file listing samples and associated data
-samples_file: Skip #data/GTDBr95_n5/GTDBr95_n2.tsv
+samples_file: Skip    # <-- Not needed, since no new genomes
 
 ## column names in samples table
-samples_col: 'ncbi_organism_name'
-accession_col: 'accession'
-fasta_file_path_col: 'fasta_file_path'
-taxID_col: 'gtdb_taxid'          # or 'ncbi_species_taxid'
-taxonomy_col: 'gtdb_taxonomy'    # or 'ncbi_taxonomy' 
+samples_col: 'ncbi_organism_name'        # <-- Not used, since no new genomes
+accession_col: 'accession'               # <-- Not used, since no new genomes
+fasta_file_path_col: 'fasta_file_path'   # <-- Not used, since no new genomes
+taxID_col: 'gtdb_taxid'                  # <-- Not used, since no new genomes
+taxonomy_col: 'gtdb_taxonomy'            # <-- Not used, since no new genomes
 
 # Saved databases that will be updated
 kraken2_db:
-  library:  tests/output_GTDBr95_n5/kraken2/library/
-  taxonomy: tests/output_GTDBr95_n5/kraken2/taxonomy/
+  library:  tests/output_GTDBr95_n10/kraken2/library/
+  taxonomy: tests/output_GTDBr95_n10/kraken2/taxonomy/
 genes_db:
   genes:
-    mmseqs_db:  tests/output_GTDBr95_n5/genes/genes_db.tar.gz
-    amino_acid: tests/output_GTDBr95_n5/genes/genome_reps_filtered.faa.gz
-    nucleotide: tests/output_GTDBr95_n5/genes/genome_reps_filtered.fna.gz
-    metadata:   tests/output_GTDBr95_n5/genes/genome_reps_filtered.txt.gz
+    mmseqs_db:  tests/output_GTDBr95_n10/genes/genes_db.tar.gz
+    amino_acid: tests/output_GTDBr95_n10/genes/genome_reps_filtered.faa.gz
+    nucleotide: tests/output_GTDBr95_n10/genes/genome_reps_filtered.fna.gz
+    metadata:   tests/output_GTDBr95_n10/genes/genome_reps_filtered.txt.gz
   cluster:
-    mmseqs_db:  tests/output_GTDBr95_n5/genes/cluster/clusters_db.tar.gz    
+    mmseqs_db:  tests/output_GTDBr95_n10/genes/cluster/clusters_db.tar.gz    
 humann_db:
   query:
-    hits: tests/output_GTDBr95_n5/humann3/annotation_hits.gz
+    hits: tests/output_GTDBr95_n10/humann3/annotation_hits.gz
   cluster:
-    reps: tests/output_GTDBr95_n5/genes/cluster/clusters_reps.faa.gz
-    membership: tests/output_GTDBr95_n5/genes/cluster/clusters_membership.tsv.gz
+    reps: tests/output_GTDBr95_n10/genes/cluster/clusters_reps.faa.gz
+    membership: tests/output_GTDBr95_n10/genes/cluster/clusters_membership.tsv.gz
 
 #-- Output --#
 # output location
-output_dir: tests/output_GTDBr95_n5-n2/
+output_dir: tests/output_GTDBr95_n10-n5/
 
 # Name of UniRef clustering (uniref90 or uniref50)
-## "uniref90" highly recommended
+## "uniref90" highly recommended (but takes longer)!
 uniref_name: uniref50
 # Name of the humann3 diamond database to create
 ## This must match naming allowed by humann3
