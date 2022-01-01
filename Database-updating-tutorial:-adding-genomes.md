@@ -175,7 +175,7 @@ notes about the config, regardless of database creation or updating.
 
 ### Notes specific to database updating:
 
-* `genes_db:`, and `humann_db:` specify the locations for the existing database files
+* `kraken2_db:`, `genes_db:`, and `humann_db:` specify the locations for the existing database files
   * See [the database generation tutorial](https://github.com/leylabmpi/Struo2/wiki/Database-generation-tutorial) for how to generate the files
 * WARNING: use a different `output_dir:` other than where the existing databases are located; otherwise, the database files may be over-written!
 
