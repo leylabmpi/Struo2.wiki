@@ -45,8 +45,8 @@ mkdir -p $OUTDIR
 ### taxdump files
 
 ```
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/taxdump/names.dmp
-wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/taxdump/nodes.dmp
+wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/taxdump/taxdump.tar.gz
+tar -pzxvf $OUTDIR/taxdump.tar.gz --directory $OUTDIR
 ```
 
 ## UniRef
