@@ -35,6 +35,8 @@ Software dependency installation via conda is described in the [README](https://
 
 ## Database download
 
+First, set a location where all of the database files will be downloaded:
+
 ```
 # Create a directory to hold all of the necessary Struo2 data files
 # The directory location can be anywhere on your file system
@@ -43,6 +45,8 @@ mkdir -p $OUTDIR
 ```
 
 ### taxdump files
+
+These are custom taxdump files for the GTDB taxonomy.
 
 ```
 wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/GTDB_release95/taxdump/taxdump.tar.gz
