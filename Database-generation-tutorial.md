@@ -55,7 +55,7 @@ These are only needed for creating HUMAnN3 databases.
 
 ### HUMAnN3 database files
 
-> Note: you will need humann3 installed via conda or other means
+> Note: you will need humann3 installed via conda or other means. For example `mamba install -c bioconda humann`
 
 To download the humann3 uniref90 database:
 
