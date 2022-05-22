@@ -67,6 +67,8 @@ To download the humann3 uniref90 database:
 humann_databases --download uniref uniref90_diamond $OUTDIR
 ```
 
+> You may want to use `screen` (or similar), since the download will take a while
+
 ### UniRef50-90 Index
 
 This is used to map UniRef90 IDs to UniRef50 IDs.
