@@ -201,7 +201,7 @@ params:
   humann3:
     batches: 2
     mmseqs_search:
-      db: data/uniref90/
+      db: data/UniRef90/uniref90
       index: -s 6
       run: -e 1e-3 --max-accept 1 --max-seqs 100 --num-iterations 2 --start-sens 1 --sens-steps 3 -s 6
     diamond:
