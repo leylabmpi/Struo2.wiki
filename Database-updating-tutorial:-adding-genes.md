@@ -25,6 +25,12 @@ This tutorial will use the following:
 
 This tutorial assumes that you've created your custom databases in the `./data/` directory.
 
+```
+# set the location of the database files
+OUTDIR=./data/
+mkdir -p $OUTDIR
+```
+
 ## Genes to add
 
 These are the genes that you will add to the existing databases.
