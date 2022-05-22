@@ -69,6 +69,7 @@ humann_databases --download uniref uniref90_diamond $OUTDIR
 
 ### UniRef50-90 Index
 
+This is used to map UniRef90 IDs to UniRef50 IDs.
 See the [README](https://github.com/leylabmpi/Struo2/blob/master/README.md#uniref50-90-index) for a description.
  
 ```
