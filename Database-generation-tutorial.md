@@ -57,17 +57,28 @@ tar -pzxvf $OUTDIR/taxdump.tar.gz --directory $OUTDIR
 
 These are only needed for creating HUMAnN3 databases.
 
-### HUMAnN3 database files
+### Annotation databases
 
-To download the HUMAnN3 UniRef90 DIAMOND database (EC-filtered):
+You can use any one of the following:
+
+* mmseqs2 (recommended)
+  * UniRef50
+  * UniRef90 (recommended)
+* DIAMOND 
+  * UniRef50
+  * UniRef90
+  * UniRef90_EC-filtered
+    * See the HUMAnN3 for more info about this database.
+
+All databases are from the `2019.01` UniRef release (matches HUMAnN3). 
+
+To download the mmseqs2 UniRef90 database:
 
 ```
-wget http://ftp.tue.mpg.de/ebio/projects/struo2/install/uniref_2019.01/uniref90_dmnd_ec-filtered.tar.gz
-tar -pzxvf $OUTDIR/uniref90_dmnd_ec-filtered.tar.gz --directory $OUTDIR
+wget --directory-prefix $OUTDIR http://ftp.tue.mpg.de/ebio/projects/struo2/install/uniref_2019.01/UniRef90_mmseqs.tar.gz
+tar -pzxvf $OUTDIR/UniRef90_mmseqs.tar.gz --directory $OUTDIR
 # the process is similar for uniref50
 ```
-
-> You may want to use `screen` (or similar), since the download will take a while
 
 ### UniRef50-90 Index
 
@@ -188,11 +199,11 @@ params:
   humann3:
     batches: 2
     mmseqs_search:
-      db: Skip #data/mmmseq2/uniref50    # UniRef90 is recommended!
+      db: data/uniref90/     # UniRef90 is recommended!
       index: -s 6
       run: -e 1e-3 --max-accept 1 --max-seqs 100 --num-iterations 2 --start-sens 1 --sens-steps 3 -s 6
     diamond:
-      db: data/uniref90/uniref90_201901.dmnd
+      db: Skip #data/uniref90_ec-filtered/uniref90_ec_filt_201901.dmnd
       run: --evalue 1e-3 --query-cover 80 --id 50 --max-target-seqs 1 --block-size 4 --index-chunks 2
     propagate_annotations: --min-cov 80 --min-pident 90
 
