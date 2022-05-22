@@ -80,6 +80,8 @@ tar -pzxvf $OUTDIR/UniRef90_mmseqs.tar.gz --directory $OUTDIR
 # the process is similar for uniref50
 ```
 
+> Note: you may want to use `screen` or use a smaller database, since the uncompression will take a while
+
 ### UniRef50-90 Index
 
 This is used to map UniRef90 IDs to UniRef50 IDs.
@@ -141,10 +143,10 @@ samples_col: 'ncbi_organism_name'
 accession_col: 'accession'
 fasta_file_path_col: 'fasta_file_path'
 taxID_col: 'gtdb_taxid'          # or 'ncbi_species_taxid'
-taxonomy_col: 'gtdb_taxonomy'    # or 'ncbi_taxonomy' 
+taxonomy_col: 'gtdb_taxonomy'    # or 'ncbi_taxonomy'
 
 # output location
-output_dir: tests/pipeline_output/GTDBr95_n10/
+output_dir: tests/output_GTDBr95_n10/
 
 # temporary file directory (your username will be added automatically)
 tmp_dir: /ebio/abt3_scratch/
@@ -161,10 +163,10 @@ databases:
 
 # Name of UniRef clustering (uniref90 or uniref50)
 ## "uniref90" highly recommended
-uniref_name: uniref50
+uniref_name: uniref90
 # Name of the humann3 diamond database to be created
 ## This must match the naming allowed by humann3 (eg., "uniref90_201901.dmnd")
-dmnd_name: uniref50_201901.dmnd
+dmnd_name: uniref90_201901.dmnd
 # Index mapping UniRef90 clusters to UniRef50 (saves time vs re-annotating)
 ## This is skipped if annotating with UniRef50 instead of UniRef90
 cluster_idx: data/uniref50-90.pkl
@@ -181,7 +183,7 @@ keep_intermediate: True
 
 #-- software parameters --#
 # `vsearch_per_genome` = per-genome gene clustering
-# use "Skip" at the start of any param to skip (if possible to skip) 
+# use "Skip" at the start of any param to skip (if possible to skip)
 # for humann3, use either mmseqs or diamond (mmseqs gets priority if neither skipped)
 # for humann3::mmseqs_search::run, --num-iterations must be >=2
 params:
@@ -199,7 +201,7 @@ params:
   humann3:
     batches: 2
     mmseqs_search:
-      db: data/uniref90/     # UniRef90 is recommended!
+      db: data/uniref90/
       index: -s 6
       run: -e 1e-3 --max-accept 1 --max-seqs 100 --num-iterations 2 --start-sens 1 --sens-steps 3 -s 6
     diamond:
