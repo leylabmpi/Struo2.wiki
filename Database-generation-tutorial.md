@@ -59,12 +59,12 @@ These are only needed for creating HUMAnN3 databases.
 
 ### HUMAnN3 database files
 
-> Note: you will need humann3 installed via conda or other means. For example `mamba install -c bioconda humann`
-
-To download the humann3 uniref90 database:
+To download the HUMAnN3 UniRef90 DIAMOND database (EC-filtered):
 
 ```
-humann_databases --download uniref uniref90_diamond $OUTDIR
+wget http://ftp.tue.mpg.de/ebio/projects/struo2/install/uniref_2019.01/uniref90_dmnd_ec-filtered.tar.gz
+tar -pzxvf $OUTDIR/uniref90_dmnd_ec-filtered.tar.gz --directory $OUTDIR
+# the process is similar for uniref50
 ```
 
 > You may want to use `screen` (or similar), since the download will take a while
@@ -192,7 +192,7 @@ params:
       index: -s 6
       run: -e 1e-3 --max-accept 1 --max-seqs 100 --num-iterations 2 --start-sens 1 --sens-steps 3 -s 6
     diamond:
-      db: data/uniref90_201901.dmnd
+      db: data/uniref90/uniref90_201901.dmnd
       run: --evalue 1e-3 --query-cover 80 --id 50 --max-target-seqs 1 --block-size 4 --index-chunks 2
     propagate_annotations: --min-cov 80 --min-pident 90
 
