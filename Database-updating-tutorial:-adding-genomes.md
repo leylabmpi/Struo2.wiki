@@ -73,18 +73,18 @@ email: None
 databases:
   kraken2: Create
   bracken: Create
-  genes: Skip
-  humann3_bowtie2: Skip
-  humann3_diamond: Skip
+  genes: Skip # <-- skipping for this tutorial, since we are just adding new genomes
+  humann3_bowtie2: Skip # <-- skipping for this tutorial, since we are just adding new genomes
+  humann3_diamond: Skip # <-- skipping for this tutorial, since we are just adding new genomes
 
 #-- Input --#
 #--- If just a set of gene sequences to add ---#
 # If you have nucleotide/amino-acid gene sequences formatted for humann
 # If translate = True, missing nuc or AA seqs will be (rev)translated from the other, else seqs not used
-new_genes:   # <-- skipping for this tutorial, since we are just adding new genomes
-  amino_acid: Skip #data/UniRef50/genome_reps_filtered.faa.gz
-  nucleotide: Skip #data/UniRef50/genome_reps_filtered.fna.gz
-  metadata: Skip #data/genome_reps_filtered.txt.gz
+new_genes:   
+  amino_acid: data/UniRef50/genome_reps_filtered.faa.gz
+  nucleotide: data/UniRef50/genome_reps_filtered.fna.gz
+  metadata: data/genome_reps_filtered.txt.gz
   translate: False
 
 #--- If a set of genomes to add ---#
@@ -100,26 +100,26 @@ taxonomy_col: 'gtdb_taxonomy'    # or 'ncbi_taxonomy'
 
 # Saved databases that will be updated
 kraken2_db:
-  library:  tests/output_GTDBr95_n10/kraken2/library/
-  taxonomy: tests/output_GTDBr95_n10/kraken2/taxonomy/
+  library:  tests/output/GTDBr95_n10/kraken2/library/
+  taxonomy: tests/output/GTDBr95_n10/kraken2/taxonomy/
 genes_db:
   genes:
-    mmseqs_db:  tests/output_GTDBr95_n10/genes/genes_db.tar.gz
-    amino_acid: tests/output_GTDBr95_n10/genes/genome_reps_filtered.faa.gz
-    nucleotide: tests/output_GTDBr95_n10/genes/genome_reps_filtered.fna.gz
-    metadata:   tests/output_GTDBr95_n10/genes/genome_reps_filtered.txt.gz
+    mmseqs_db:  tests/output/GTDBr95_n10/genes/genes_db.tar.gz
+    amino_acid: tests/output/GTDBr95_n10/genes/genome_reps_filtered.faa.gz
+    nucleotide: tests/output/GTDBr95_n10/genes/genome_reps_filtered.fna.gz
+    metadata:   tests/output/GTDBr95_n10/genes/genome_reps_filtered.txt.gz
   cluster:
-    mmseqs_db:  tests/output_GTDBr95_n10/genes/cluster/clusters_db.tar.gz    
+    mmseqs_db:  tests/output/GTDBr95_n10/genes/cluster/clusters_db.tar.gz    
 humann_db:
   query:
-    hits: tests/output_GTDBr95_n10/humann3/annotation_hits.gz
+    hits: tests/output/GTDBr95_n10/humann3/annotation_hits.gz
   cluster:
-    reps: tests/output_GTDBr95_n10/genes/cluster/clusters_reps.faa.gz
-    membership: tests/output_GTDBr95_n10/genes/cluster/clusters_membership.tsv.gz
+    reps: tests/output/GTDBr95_n10/genes/cluster/clusters_reps.faa.gz
+    membership: tests/output/GTDBr95_n10/genes/cluster/clusters_membership.tsv.gz
 
 #-- Output --#
 # output location
-output_dir: tests/output_GTDBr95_n10-n5/
+output_dir: tests/output/GTDBr95_n10-n5/
 
 # Name of UniRef clustering (uniref90 or uniref50)
 ## "uniref90" highly recommended
