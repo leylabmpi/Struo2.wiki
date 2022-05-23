@@ -25,6 +25,13 @@ This tutorial will use the following:
 
 This tutorial assumes that you've created your custom databases in the `./data/` directory.
 
+```
+# Create a directory to hold all of the necessary Struo2 data files
+# The directory location can be anywhere on your file system
+OUTDIR=./data/
+mkdir -p $OUTDIR
+```
+
 ## Reference genomes
 
 These are the genomes that you will add to the existing databases.
