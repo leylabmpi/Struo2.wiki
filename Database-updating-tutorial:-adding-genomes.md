@@ -20,6 +20,8 @@ This tutorial will use the following:
   * NCBI taxonomy is an alternative
 * The databases generated from the [database generation tutorial](https://github.com/leylabmpi/Struo2/wiki/Database-generation-tutorial)
   * See [the ftp site](http://ftp.tue.mpg.de/ebio/projects/struo2/) for custom GTDB databases
+* Only update Kraken2/Bracken databases will be generated via this tutorial. 
+  * For adding genes, see https://github.com/leylabmpi/Struo2/wiki/Database-updating-tutorial:-adding-genes
  
 ## Database 
 
@@ -71,9 +73,9 @@ email: None
 databases:
   kraken2: Create
   bracken: Create
-  genes: Create
-  humann3_bowtie2: Create
-  humann3_diamond: Create
+  genes: Skip
+  humann3_bowtie2: Skip
+  humann3_diamond: Skip
 
 #-- Input --#
 #--- If just a set of gene sequences to add ---#
