@@ -146,7 +146,7 @@ taxID_col: 'gtdb_taxid'          # or 'ncbi_species_taxid'
 taxonomy_col: 'gtdb_taxonomy'    # or 'ncbi_taxonomy'
 
 # output location
-output_dir: tests/output_GTDBr95_n10/
+output_dir: tests/output/GTDBr95_n10/
 
 # temporary file directory (your username will be added automatically)
 tmp_dir: /ebio/abt3_scratch/
