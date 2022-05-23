@@ -199,7 +199,7 @@ params:
       index: -s 6
       run: -e 1e-3 --max-accept 1 --max-seqs 100 --num-iterations 2 --start-sens 1 --sens-steps 3 -s 6
     diamond:
-      db: data/uniref90_ec-filtered/uniref90_ec_filt_201901.dmnd  
+      db: Skip #data/uniref90_ec-filtered/uniref90_ec_filt_201901.dmnd  
       run: --evalue 1e-3 --query-cover 80 --id 90 --max-target-seqs 1 --block-size 4 --index-chunks 2
     propagate_annotations: --min-cov 80 --min-pident 90
 
