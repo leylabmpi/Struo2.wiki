@@ -163,7 +163,7 @@ params:
     batches: 2
     filter_existing: --min-pident 0  # any existing genes w/ < cutoff with be re-queried
     mmseqs_search:
-      db: data/mmseqs2/uniref50   # UniRef90 is recommended!
+      db: data/UniRef90/uniref90            # UniRef90 is recommended!
       index: -s 6
       run: -e 1e-3 --max-accept 1 --max-seqs 100 --num-iterations 2 --start-sens 1 --sens-steps 3 -s 6
     diamond:
